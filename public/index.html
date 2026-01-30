@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>OpenClaw - Your AI Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- Onboarding Screens -->
+    <div id="onboarding">
+
+      <!-- Screen 0: Welcome -->
+      <div class="screen" data-step="0">
+        <div class="screen-content center">
+          <div class="logo-anim">
+            <span class="logo-emoji">🧠</span>
+          </div>
+          <h1 class="fade-in">Hello, human.</h1>
+          <p class="subtitle fade-in delay-1">Let's get you set up</p>
+        </div>
+      </div>
+
+      <!-- Screen 1: Your Name -->
+      <div class="screen" data-step="1">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <h1>What should I call you?</h1>
+          <div class="input-group">
+            <input type="text" id="user-name" placeholder="Enter your name" autocomplete="off" autofocus>
+          </div>
+          <button class="btn primary" onclick="onboarding.submitName()">Continue</button>
+          <p class="hint">Examples: Alex, Sam, Jordan</p>
+        </div>
+      </div>
+
+      <!-- Screen 2: Timezone -->
+      <div class="screen" data-step="2">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot done"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <h1>Hi <span id="greeting-name"></span>!</h1>
+          <p class="subtitle">Where in the world are you?</p>
+          <div class="timezone-display">
+            <span id="detected-tz"></span>
+            <span id="current-time"></span>
+          </div>
+          <button class="btn primary" onclick="onboarding.confirmTimezone()">That's right!</button>
+          <button class="btn secondary" onclick="onboarding.changeTimezone()">Change timezone</button>
+        </div>
+      </div>
+
+      <!-- Screen 3: AI Name -->
+      <div class="screen" data-step="3">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <h1>I need a name.</h1>
+          <p class="subtitle">What's it going to be?</p>
+          <div class="input-group">
+            <input type="text" id="ai-name" placeholder="Type a name" autocomplete="off">
+          </div>
+          <div class="quick-picks">
+            <button class="chip" onclick="onboarding.pickAiName('Nova')">Nova</button>
+            <button class="chip" onclick="onboarding.pickAiName('Max')">Max</button>
+            <button class="chip" onclick="onboarding.pickAiName('Luna')">Luna</button>
+            <button class="chip" onclick="onboarding.pickAiName('Sage')">Sage</button>
+          </div>
+          <button class="btn primary" onclick="onboarding.submitAiName()">Continue</button>
+        </div>
+      </div>
+
+      <!-- Screen 4: AI Emoji -->
+      <div class="screen" data-step="4">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <h1><span id="ai-name-display"></span> needs a look</h1>
+          <p class="subtitle">Pick an emoji</p>
+          <div class="emoji-grid">
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🧠')">🧠</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🤖')">🤖</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('✨')">✨</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🚀')">🚀</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('💫')">💫</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🔮')">🔮</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🌟')">🌟</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('👾')">👾</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🦊')">🦊</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🐱')">🐱</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🦄')">🦄</button>
+            <button class="emoji-btn" onclick="onboarding.pickEmoji('🎯')">🎯</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 5: AI Vibe -->
+      <div class="screen" data-step="5">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot active"></span>
+            <span class="dot"></span>
+          </div>
+          <h1>How should I talk?</h1>
+          <div class="vibe-options">
+            <button class="vibe-card" onclick="onboarding.pickVibe('casual')">
+              <span class="vibe-label">Casual & Friendly</span>
+              <span class="vibe-example">"Hey! What's up?"</span>
+            </button>
+            <button class="vibe-card" onclick="onboarding.pickVibe('professional')">
+              <span class="vibe-label">Professional</span>
+              <span class="vibe-example">"Good morning. How may I help?"</span>
+            </button>
+            <button class="vibe-card" onclick="onboarding.pickVibe('snarky')">
+              <span class="vibe-label">Witty & Snarky</span>
+              <span class="vibe-example">"Oh great, another human..."</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Screen 6: Connect Channels -->
+      <div class="screen" data-step="6">
+        <div class="screen-content">
+          <div class="progress-dots">
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot done"></span>
+            <span class="dot active"></span>
+          </div>
+          <h1>Stay connected</h1>
+          <p class="subtitle">Chat with me anywhere</p>
+          <div class="channel-options">
+            <button class="channel-card selected" onclick="onboarding.selectChannel('web')">
+              <span class="channel-icon">🌐</span>
+              <span class="channel-name">Web Only</span>
+              <span class="channel-desc">Chat right here</span>
+              <span class="channel-badge free">Free</span>
+            </button>
+            <button class="channel-card" onclick="onboarding.selectChannel('telegram')">
+              <span class="channel-icon">✈️</span>
+              <span class="channel-name">Telegram</span>
+              <span class="channel-desc">Message me anytime</span>
+            </button>
+            <button class="channel-card" onclick="onboarding.selectChannel('line')">
+              <span class="channel-icon">💬</span>
+              <span class="channel-name">LINE</span>
+              <span class="channel-desc">Popular in Asia</span>
+            </button>
+            <button class="channel-card" onclick="onboarding.selectChannel('whatsapp')">
+              <span class="channel-icon">📱</span>
+              <span class="channel-name">WhatsApp</span>
+              <span class="channel-desc">In your pocket</span>
+            </button>
+          </div>
+          <button class="btn primary" onclick="onboarding.confirmChannel()">Continue</button>
+        </div>
+      </div>
+
+      <!-- Screen 6b: Channel Pairing -->
+      <div class="screen" data-step="6b">
+        <div class="screen-content center">
+          <h1>Connect to <span id="pairing-channel-name">Telegram</span></h1>
+          <div class="pairing-box">
+            <div id="pairing-qr" class="qr-placeholder">
+              <div class="qr-loading">Loading...</div>
+            </div>
+            <p class="pairing-instructions" id="pairing-instructions">
+              Scan this QR code with your app
+            </p>
+            <div class="pairing-code" id="pairing-code-display">
+              Code: <span id="pairing-code">--------</span>
+            </div>
+          </div>
+          <div class="pairing-status" id="pairing-status">
+            <span class="status-dot"></span>
+            Waiting for connection...
+          </div>
+          <button class="btn secondary" onclick="onboarding.skipPairing()">Skip for now</button>
+        </div>
+      </div>
+
+      <!-- Screen 7: Success -->
+      <div class="screen" data-step="7">
+        <div class="screen-content center">
+          <div id="confetti-container"></div>
+          <div class="success-emoji" id="success-emoji">🧠</div>
+          <h1><span id="final-ai-name"></span> is ready!</h1>
+          <p class="subtitle">You're all set, <span id="final-user-name"></span></p>
+          <button class="btn primary large" onclick="onboarding.startChatting()">Start Chatting</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chat" class="hidden">
+      <header class="chat-header">
+        <div class="ai-identity">
+          <span id="chat-emoji" class="ai-emoji">🧠</span>
+          <span id="chat-name" class="ai-name">AI</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="settings.toggle()" title="Settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="input-area">
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button id="send-btn" onclick="chat.send()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settings-panel" class="settings-panel hidden">
+      <div class="settings-overlay" onclick="settings.toggle()"></div>
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2>Settings</h2>
+          <button class="icon-btn" onclick="settings.toggle()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- AI Model Selection -->
+        <div class="settings-section">
+          <h3>AI Model</h3>
+          <div class="model-options">
+            <button class="model-card selected" onclick="settings.selectModel('gemini')" data-model="gemini">
+              <span class="model-name">Gemini Flash</span>
+              <span class="model-desc">Fast & free</span>
+              <span class="model-badge free">Default</span>
+            </button>
+            <button class="model-card" onclick="settings.selectModel('claude')" data-model="claude">
+              <span class="model-name">Claude Opus</span>
+              <span class="model-desc">Most intelligent</span>
+              <span class="model-badge premium">Premium</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Connected Channels -->
+        <div class="settings-section">
+          <h3>Connected Channels</h3>
+          <div id="connected-channels" class="connected-channels">
+            <div class="channel-item connected">
+              <span class="channel-icon">🌐</span>
+              <span class="channel-name">Web</span>
+              <span class="status-badge connected">Connected</span>
+            </div>
+          </div>
+          <button class="btn secondary" onclick="settings.addChannel()">+ Add Channel</button>
+        </div>
+
+        <!-- Profile -->
+        <div class="settings-section">
+          <h3>Your Profile</h3>
+          <div class="profile-info">
+            <div class="profile-row">
+              <span class="label">Name</span>
+              <span class="value" id="settings-user-name">-</span>
+            </div>
+            <div class="profile-row">
+              <span class="label">Timezone</span>
+              <span class="value" id="settings-timezone">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Personality -->
+        <div class="settings-section">
+          <h3>AI Personality</h3>
+          <div class="profile-info">
+            <div class="profile-row">
+              <span class="label">Name</span>
+              <span class="value" id="settings-ai-name">-</span>
+            </div>
+            <div class="profile-row">
+              <span class="label">Vibe</span>
+              <span class="value" id="settings-ai-vibe">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-footer">
+          <button class="btn danger" onclick="settings.resetAccount()">Reset Account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Channel Connect Modal -->
+    <div id="channel-modal" class="modal hidden">
+      <div class="modal-overlay" onclick="channelModal.close()"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Connect Channel</h2>
+          <button class="icon-btn" onclick="channelModal.close()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="channel-select-grid">
+            <button class="channel-select-btn" onclick="channelModal.startPairing('telegram')">
+              <span class="icon">✈️</span>
+              <span>Telegram</span>
+            </button>
+            <button class="channel-select-btn" onclick="channelModal.startPairing('line')">
+              <span class="icon">💬</span>
+              <span>LINE</span>
+            </button>
+            <button class="channel-select-btn" onclick="channelModal.startPairing('whatsapp')">
+              <span class="icon">📱</span>
+              <span>WhatsApp</span>
+            </button>
+            <button class="channel-select-btn" onclick="channelModal.startPairing('discord')">
+              <span class="icon">🎮</span>
+              <span>Discord</span>
+            </button>
+          </div>
+          <div id="modal-pairing-area" class="modal-pairing hidden">
+            <div class="pairing-box compact">
+              <div id="modal-qr" class="qr-placeholder small">
+                <div class="qr-loading">Loading...</div>
+              </div>
+              <div class="pairing-code" id="modal-pairing-code">
+                Your code: <span id="modal-code">--------</span>
+              </div>
+              <p class="pairing-help" id="modal-instructions">
+                Send this code to @OpenClawBot on Telegram
+              </p>
+            </div>
+            <div class="pairing-status" id="modal-pairing-status">
+              <span class="status-dot"></span>
+              Waiting...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "openclaw-web",
+  "version": "1.0.0",
+  "description": "Consumer-friendly AI assistant with dead-simple onboarding",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "uuid": "^9.0.0"
+  }
+}
